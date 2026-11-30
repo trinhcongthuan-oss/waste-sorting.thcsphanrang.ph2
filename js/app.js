@@ -82,8 +82,8 @@ function displayResult(predictions) {
 
         resultDescription.textContent = info.description;
         speechMessage =
-    "Kết quả nhận diện: " + info.name +
-    ". " + info.description;
+            "Kết quả nhận diện: " + info.name +
+            ". " + info.description;
     }
 
     // =====================================
@@ -346,9 +346,9 @@ function toggleSpeech() {
     const button = document.getElementById("toggleSpeechBtn");
 
     if (button) {
-        button.textContent = speechEnabled
-            ? "🔊 Tắt thông báo"
-            : "🔇 Bật thông báo";
+        button.textContent = speechEnabled ?
+            "🔊 Tắt thông báo" :
+            "🔇 Bật thông báo";
     }
 
     if (!speechEnabled && speechSupported) {
