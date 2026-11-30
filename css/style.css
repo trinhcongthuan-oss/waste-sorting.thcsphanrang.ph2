@@ -637,3 +637,41 @@ footer {
     }
 }
 
+
+/* =====================================
+   BỐ CỤC NHẬN DIỆN HAI CỘT
+===================================== */
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+}
+
+/* Hai khung nội dung */
+.workspace-grid .main-card,
+.workspace-grid .result-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Khu vực camera và ảnh xem trước */
+.workspace-grid .camera-area {
+    width: 100%;
+}
+
+/* Khu vực kết quả */
+.workspace-grid .result-main {
+    width: 100%;
+}
+
+/* Màn hình điện thoại và máy tính bảng nhỏ */
+@media (max-width: 768px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

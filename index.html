@@ -56,101 +56,101 @@
                 và phân loại rác đúng cách.
             </p>
         </section>
+        <div class="workspace-grid">
+            <section class="main-card">
 
-        <section class="main-card">
+                <h3>📷 Nhận diện rác thải</h3>
 
-            <h3>📷 Nhận diện rác thải</h3>
+                <div class="camera-area">
 
-            <div class="camera-area">
+                    <video id="camera" autoplay playsinline class="camera hidden"></video>
 
-                <video id="camera" autoplay playsinline class="camera hidden"></video>
+                    <img id="preview" class="preview hidden" alt="Ảnh rác cần nhận diện">
 
-                <img id="preview" class="preview hidden" alt="Ảnh rác cần nhận diện">
+                    <div id="cameraPlaceholder" class="placeholder">
+                        <div class="placeholder-icon">📸</div>
+                        <h3>Chưa có hình ảnh</h3>
+                        <p>Hãy chụp ảnh hoặc chọn ảnh từ thiết bị</p>
+                    </div>
 
-                <div id="cameraPlaceholder" class="placeholder">
-                    <div class="placeholder-icon">📸</div>
-                    <h3>Chưa có hình ảnh</h3>
-                    <p>Hãy chụp ảnh hoặc chọn ảnh từ thiết bị</p>
+                </div>
+                <div class="camera-selection">
+                    <label for="cameraSelect">Chọn camera:</label>
+
+                    <select id="cameraSelect">
+                        <option value="environment">📷 Camera sau</option>
+                        <option value="user">🤳 Camera trước</option>
+                    </select>
+                </div>
+                <div class="action-buttons">
+
+                    <button id="startCameraBtn" class="btn btn-primary">
+                        📷 Mở camera
+                    </button>
+
+                    <button id="captureBtn" class="btn btn-success" disabled>
+                        Chụp ảnh
+                    </button>
+
+                    <label for="imageInput" class="btn btn-secondary">
+                        🖼 Chọn hình ảnh
+                    </label>
+
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+
                 </div>
 
-            </div>
-            <div class="camera-selection">
-                <label for="cameraSelect">Chọn camera:</label>
+                <div class="secondary-actions">
+                    <button id="stopCameraBtn" class="btn btn-light" disabled>
+                        Tắt camera
+                    </button>
 
-                <select id="cameraSelect">
-                    <option value="environment">📷 Camera sau</option>
-                    <option value="user">🤳 Camera trước</option>
-                </select>
-            </div>
-            <div class="action-buttons">
-
-                <button id="startCameraBtn" class="btn btn-primary">
-                    📷 Mở camera
-                </button>
-
-                <button id="captureBtn" class="btn btn-success" disabled>
-                    Chụp ảnh
-                </button>
-
-                <label for="imageInput" class="btn btn-secondary">
-                    🖼 Chọn hình ảnh
-                </label>
-
-                <input type="file" id="imageInput" accept="image/*" hidden>
-
-            </div>
-
-            <div class="secondary-actions">
-                <button id="stopCameraBtn" class="btn btn-light" disabled>
-                    Tắt camera
-                </button>
-
-                <button id="resetBtn" class="btn btn-light">
-                    Làm mới
-                </button>
-            </div>
-
-            <div class="model-status" id="modelStatus">
-                Đang chờ tải mô hình AI...
-            </div>
-
-            <button id="predictBtn" class="btn btn-predict" disabled>
-                🧠 BẮT ĐẦU NHẬN DIỆN
-            </button>
-
-            <div id="loading" class="loading hidden">
-                <div class="spinner"></div>
-                <p>AI đang phân tích hình ảnh...</p>
-            </div>
-
-        </section>
-
-        <section id="resultSection" class="result-card hidden">
-
-            <h3>🔍 Kết quả nhận diện</h3>
-
-            <div class="result-main">
-                <div id="resultIcon" class="result-icon">♻</div>
-
-                <div>
-                    <p class="result-label">AI dự đoán</p>
-                    <h2 id="resultName">Chưa xác định</h2>
-                    <p id="resultConfidence">Độ tin cậy: --</p>
+                    <button id="resetBtn" class="btn btn-light">
+                        Làm mới
+                    </button>
                 </div>
-            </div>
 
-            <div class="probability-area">
-                <h4>Phân tích các nhóm rác</h4>
-                <div id="probabilityList"></div>
-            </div>
+                <div class="model-status" id="modelStatus">
+                    Đang chờ tải mô hình AI...
+                </div>
 
-            <div class="guidance">
-                <h4>💡 Hướng dẫn phân loại</h4>
-                <p id="resultDescription"></p>
-            </div>
+                <button id="predictBtn" class="btn btn-predict" disabled>
+                    🧠 BẮT ĐẦU NHẬN DIỆN
+                </button>
 
-        </section>
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>AI đang phân tích hình ảnh...</p>
+                </div>
 
+            </section>
+
+            <section id="resultSection" class="result-card hidden">
+
+                <h3>🔍 Kết quả nhận diện</h3>
+
+                <div class="result-main">
+                    <div id="resultIcon" class="result-icon">♻</div>
+
+                    <div>
+                        <p class="result-label">AI dự đoán</p>
+                        <h2 id="resultName">Chưa xác định</h2>
+                        <p id="resultConfidence">Độ tin cậy: --</p>
+                    </div>
+                </div>
+
+                <div class="probability-area">
+                    <h4>Phân tích các nhóm rác</h4>
+                    <div id="probabilityList"></div>
+                </div>
+
+                <div class="guidance">
+                    <h4>💡 Hướng dẫn phân loại</h4>
+                    <p id="resultDescription"></p>
+                </div>
+
+            </section>
+        </div>
         <section class="category-section">
 
             <h3>♻ 5 nhóm rác được nhận diện</h3>
