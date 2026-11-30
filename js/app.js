@@ -313,28 +313,55 @@ const speechSupported =
     "SpeechSynthesisUtterance" in window;
 
 // Đọc thông báo bằng tiếng Việt
+
+// Đọc thông báo bằng giọng tiếng Việt
 function speakWasteResult(message) {
 
-    if (!speechEnabled || !speechSupported) {
+    if (!speechEnabled || !speechSupported || !message) {
         return;
     }
 
-    if (!message) {
+    // Lấy danh sách giọng đọc trên thiết bị
+    const voices = window.speechSynthesis.getVoices();
+
+    // Tìm giọng đọc tiếng Việt
+    const vietnameseVoice = voices.find(voice =>
+        voice.lang.toLowerCase() === "vi-vn"
+    ) || voices.find(voice =>
+        voice.lang.toLowerCase().startsWith("vi")
+    );
+
+    // Nếu chưa có giọng tiếng Việt, chờ trình duyệt tải danh sách giọng
+    if (!vietnameseVoice) {
+
+        window.speechSynthesis.addEventListener(
+            "voiceschanged",
+            function () {
+                speakWasteResult(message);
+            },
+            { once: true }
+        );
+
+        console.warn("Thiết bị chưa cung cấp giọng đọc tiếng Việt.");
         return;
     }
 
-    // Dừng thông báo cũ nếu đang phát
+    // Dừng nội dung đang đọc
     window.speechSynthesis.cancel();
 
     const speech = new SpeechSynthesisUtterance(message);
 
-    speech.lang = "vi-VN";
+    // Chọn chính xác giọng tiếng Việt tìm được
+    speech.voice = vietnameseVoice;
+    speech.lang = vietnameseVoice.lang;
+
     speech.rate = 0.9;
     speech.pitch = 1;
     speech.volume = 1;
 
     window.speechSynthesis.speak(speech);
 }
+
 
 // Bật hoặc tắt thông báo
 function toggleSpeech() {
