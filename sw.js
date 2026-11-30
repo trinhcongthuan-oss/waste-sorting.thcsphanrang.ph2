@@ -3,7 +3,7 @@
 // GREEN VISION AI - OFFLINE CACHE
 // ======================================
 
-const CACHE_NAME = "green-vision-ai-v2";
+const CACHE_NAME = "green-vision-ai-v5";
 
 // Các tài nguyên cần lưu ngoại tuyến
 const APP_FILES = [
@@ -24,7 +24,12 @@ const APP_FILES = [
 
     "./model/waste/model.json",
     "./model/waste/metadata.json",
-    "./model/waste/weights.bin"
+    "./model/waste/weights.bin",
+     // Biểu tượng ứng dụng
+    // Hình ảnh logo và biểu tượng ứng dụng
+"./assets/images/LHP.png",
+"./assets/icons/icon-192.png",
+"./assets/icons/icon-512.png"
 ];
 
 // Cài đặt và lưu tài nguyên
@@ -44,6 +49,7 @@ self.addEventListener("install", event => {
 });
 
 // Kích hoạt
+// Kích hoạt
 self.addEventListener("activate", event => {
 
     event.waitUntil(
@@ -58,11 +64,13 @@ self.addEventListener("activate", event => {
 
             );
 
+        }).then(() => {
+
+            return self.clients.claim();
+
         })
 
     );
-
-    self.clients.claim();
 });
 
 // Truy xuất từ bộ nhớ đệm
