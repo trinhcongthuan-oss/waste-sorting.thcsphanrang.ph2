@@ -298,76 +298,70 @@ if ("serviceWorker" in navigator) {
 }
 
 // =====================================
-// CHỨC NĂNG THÔNG BÁO BẰNG GIỌNG NÓI
+
+// CHỨC NĂNG ĐỌC KẾT QUẢ BẰNG GIỌNG NÓI
 // =====================================
 
-// Trạng thái bật/tắt giọng nói
 let speechEnabled = true;
-
-// Lưu nội dung thông báo gần nhất
 let lastSpeechText = "";
 
-// Kiểm tra trình duyệt có hỗ trợ đọc giọng nói
 const speechSupported =
     "speechSynthesis" in window &&
     "SpeechSynthesisUtterance" in window;
 
-// Đọc thông báo bằng tiếng Việt
+function speakWasteResult(message) {
 
-const speech = new SpeechSynthesisUtterance(message);
+    if (!speechEnabled || !speechSupported || !message) {
+        return;
+    }
 
-speech.lang = "vi-VN";
+    window.speechSynthesis.cancel();
 
-const voices = window.speechSynthesis.getVoices();
+    const speech = new SpeechSynthesisUtterance(message);
 
-const vietnameseVoice = voices.find(voice =>
-    voice.lang.toLowerCase() === "vi-vn"
-);
+    speech.lang = "vi-VN";
 
-if (vietnameseVoice) {
-    speech.voice = vietnameseVoice;
+    const voices = window.speechSynthesis.getVoices();
+
+    const vietnameseVoice = voices.find(voice =>
+        voice.lang.toLowerCase() === "vi-vn"
+    );
+
+    if (vietnameseVoice) {
+        speech.voice = vietnameseVoice;
+    }
+
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    window.speechSynthesis.speak(speech);
 }
 
-speech.rate = 0.9;
-speech.pitch = 1;
-speech.volume = 1;
-
-window.speechSynthesis.speak(speech);
-
-
-// Bật hoặc tắt thông báo
 function toggleSpeech() {
 
     speechEnabled = !speechEnabled;
 
     const button = document.getElementById("toggleSpeechBtn");
 
-    if (speechEnabled) {
+    if (button) {
+        button.textContent = speechEnabled
+            ? "🔊 Tắt thông báo"
+            : "🔇 Bật thông báo";
+    }
 
-        button.textContent = "🔊 Tắt thông báo";
-
-    } else {
-
-        button.textContent = "🔇 Bật thông báo";
-
-        if (speechSupported) {
-            window.speechSynthesis.cancel();
-        }
+    if (!speechEnabled && speechSupported) {
+        window.speechSynthesis.cancel();
     }
 }
 
-// Nghe lại thông báo gần nhất
 function replaySpeech() {
 
-    if (!speechEnabled || !lastSpeechText) {
-        return;
+    if (speechEnabled && lastSpeechText) {
+        speakWasteResult(lastSpeechText);
     }
-
-    speakWasteResult(lastSpeechText);
 }
 
-
-// Gắn sự kiện cho các nút
 document.getElementById("toggleSpeechBtn")
     ?.addEventListener("click", toggleSpeech);
 
