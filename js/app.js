@@ -314,53 +314,25 @@ const speechSupported =
 
 // Đọc thông báo bằng tiếng Việt
 
-// Đọc thông báo bằng giọng tiếng Việt
-function speakWasteResult(message) {
+const speech = new SpeechSynthesisUtterance(message);
 
-    if (!speechEnabled || !speechSupported || !message) {
-        return;
-    }
+speech.lang = "vi-VN";
 
-    // Lấy danh sách giọng đọc trên thiết bị
-    const voices = window.speechSynthesis.getVoices();
+const voices = window.speechSynthesis.getVoices();
 
-    // Tìm giọng đọc tiếng Việt
-    const vietnameseVoice = voices.find(voice =>
-        voice.lang.toLowerCase() === "vi-vn"
-    ) || voices.find(voice =>
-        voice.lang.toLowerCase().startsWith("vi")
-    );
+const vietnameseVoice = voices.find(voice =>
+    voice.lang.toLowerCase() === "vi-vn"
+);
 
-    // Nếu chưa có giọng tiếng Việt, chờ trình duyệt tải danh sách giọng
-    if (!vietnameseVoice) {
-
-        window.speechSynthesis.addEventListener(
-            "voiceschanged",
-            function () {
-                speakWasteResult(message);
-            },
-            { once: true }
-        );
-
-        console.warn("Thiết bị chưa cung cấp giọng đọc tiếng Việt.");
-        return;
-    }
-
-    // Dừng nội dung đang đọc
-    window.speechSynthesis.cancel();
-
-    const speech = new SpeechSynthesisUtterance(message);
-
-    // Chọn chính xác giọng tiếng Việt tìm được
+if (vietnameseVoice) {
     speech.voice = vietnameseVoice;
-    speech.lang = vietnameseVoice.lang;
-
-    speech.rate = 0.9;
-    speech.pitch = 1;
-    speech.volume = 1;
-
-    window.speechSynthesis.speak(speech);
 }
+
+speech.rate = 0.9;
+speech.pitch = 1;
+speech.volume = 1;
+
+window.speechSynthesis.speak(speech);
 
 
 // Bật hoặc tắt thông báo
