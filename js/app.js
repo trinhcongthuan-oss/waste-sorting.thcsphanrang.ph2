@@ -82,7 +82,8 @@ function displayResult(predictions) {
 
         resultDescription.textContent = info.description;
         speechMessage =
-            "Đây là " + info.name + ". " + info.description;
+    "Kết quả nhận diện: " + info.name +
+    ". " + info.description;
     }
 
     // =====================================
@@ -331,7 +332,7 @@ function speakWasteResult(message) {
         speech.voice = vietnameseVoice;
     }
 
-    speech.rate = 0.9;
+    speech.rate = 1.05;
     speech.pitch = 1;
     speech.volume = 1;
 
