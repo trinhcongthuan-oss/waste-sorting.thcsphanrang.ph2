@@ -28,7 +28,7 @@ body {
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 10px #0000000d;
-    }
+}
 
 .logo {
     display: block;
@@ -40,8 +40,8 @@ body {
 .logo img {
     width: 120px;
     height: 120px;
-   }
-   
+}
+
 .brand {
     display: flex;
     align-items: center;
@@ -528,6 +528,7 @@ footer {
 .other-fill {
     background: #607d8b;
 }
+
 /* ==============================
    HƯỚNG DẪN PHÂN LOẠI RÁC
 ============================== */
@@ -673,5 +674,36 @@ footer {
     .workspace-grid {
         grid-template-columns: 1fr;
         gap: 20px;
+    }
+}
+
+/* =====================================
+   ĐIỀU KHIỂN THÔNG BÁO BẰNG GIỌNG NÓI
+===================================== */
+
+.speech-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.speech-controls button {
+    flex: 1;
+    min-width: 160px;
+    cursor: pointer;
+}
+
+/* Giao diện trên điện thoại */
+@media (max-width: 768px) {
+    .speech-controls {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .speech-controls button {
+        width: 100%;
+        min-width: 0;
     }
 }

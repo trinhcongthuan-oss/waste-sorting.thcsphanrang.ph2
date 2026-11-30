@@ -44,6 +44,8 @@ function displayResult(predictions) {
     const info = getWasteInfo(best.className);
 
     const confidence = best.probability;
+    // Nội dung thông báo bằng giọng nói
+    let speechMessage = "";
     // Hiển thị khu vực kết quả nhận diện
     resultSection.classList.remove("hidden");
 
@@ -64,6 +66,9 @@ function displayResult(predictions) {
             "AI chưa đủ chắc chắn để phân loại vật thể. " +
             "Bạn hãy chụp lại ảnh rõ hơn, đặt vật thể riêng biệt " +
             "và đủ ánh sáng. Không nên tự động phân loại theo kết quả này.";
+        speechMessage =
+            "Chưa xác định rõ loại rác. " +
+            "Bạn vui lòng chụp lại ảnh rõ hơn.";
 
     } else {
 
@@ -76,7 +81,24 @@ function displayResult(predictions) {
             (confidence * 100).toFixed(1) + "%";
 
         resultDescription.textContent = info.description;
+        speechMessage =
+            "Đây là " + info.name + ". " + info.description;
     }
+
+    // =====================================
+    // ĐỌC KẾT QUẢ NHẬN DIỆN
+    // =====================================
+
+    lastSpeechText = speechMessage;
+
+    const replayButton =
+        document.getElementById("replaySpeechBtn");
+
+    if (replayButton) {
+        replayButton.disabled = !speechMessage;
+    }
+
+    speakWasteResult(speechMessage);
 
     // Hiển thị xác suất các nhóm
     probabilityList.innerHTML = "";
@@ -274,3 +296,81 @@ if ("serviceWorker" in navigator) {
 
     });
 }
+
+// =====================================
+// CHỨC NĂNG THÔNG BÁO BẰNG GIỌNG NÓI
+// =====================================
+
+// Trạng thái bật/tắt giọng nói
+let speechEnabled = true;
+
+// Lưu nội dung thông báo gần nhất
+let lastSpeechText = "";
+
+// Kiểm tra trình duyệt có hỗ trợ đọc giọng nói
+const speechSupported =
+    "speechSynthesis" in window &&
+    "SpeechSynthesisUtterance" in window;
+
+// Đọc thông báo bằng tiếng Việt
+function speakWasteResult(message) {
+
+    if (!speechEnabled || !speechSupported) {
+        return;
+    }
+
+    if (!message) {
+        return;
+    }
+
+    // Dừng thông báo cũ nếu đang phát
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+
+    speech.lang = "vi-VN";
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+// Bật hoặc tắt thông báo
+function toggleSpeech() {
+
+    speechEnabled = !speechEnabled;
+
+    const button = document.getElementById("toggleSpeechBtn");
+
+    if (speechEnabled) {
+
+        button.textContent = "🔊 Tắt thông báo";
+
+    } else {
+
+        button.textContent = "🔇 Bật thông báo";
+
+        if (speechSupported) {
+            window.speechSynthesis.cancel();
+        }
+    }
+}
+
+// Nghe lại thông báo gần nhất
+function replaySpeech() {
+
+    if (!speechEnabled || !lastSpeechText) {
+        return;
+    }
+
+    speakWasteResult(lastSpeechText);
+}
+
+
+// Gắn sự kiện cho các nút
+document.getElementById("toggleSpeechBtn")
+    ?.addEventListener("click", toggleSpeech);
+
+document.getElementById("replaySpeechBtn")
+    ?.addEventListener("click", replaySpeech);
