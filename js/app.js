@@ -220,13 +220,37 @@ async function runPrediction() {
 }
 
 // Khởi tạo ứng dụng
+
 async function initializeApp() {
 
+    const modelStatus =
+        document.getElementById("modelStatus");
+
+    const modelStatusIcon =
+        document.getElementById("modelStatusIcon");
+
+    const modelStatusText =
+        document.getElementById("modelStatusText");
+
     try {
+
+        if (modelStatus) {
+            modelStatus.className = "model-status";
+            modelStatusIcon.textContent = "⏳";
+            modelStatusText.textContent =
+                "Đang tải mô hình AI...";
+        }
 
         await loadWasteModel();
 
         predictBtn.disabled = !currentImage || !wasteModel;
+
+        if (modelStatus) {
+            modelStatus.classList.add("ready");
+            modelStatusIcon.textContent = "✅";
+            modelStatusText.textContent =
+                "AI đã sẵn sàng! Bạn có thể nhận diện rác.";
+        }
 
         console.log("Green Vision AI đã sẵn sàng!");
 
@@ -236,8 +260,16 @@ async function initializeApp() {
 
         predictBtn.disabled = true;
 
+        if (modelStatus) {
+            modelStatus.classList.add("error");
+            modelStatusIcon.textContent = "❌";
+            modelStatusText.textContent =
+                "Không thể tải mô hình AI. Vui lòng tải lại ứng dụng.";
+        }
+
     }
 }
+
 
 // Gắn sự kiện
 startCameraBtn.addEventListener(

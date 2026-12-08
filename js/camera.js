@@ -5,6 +5,18 @@
 let cameraStream = null;
 
 let currentImage = null;
+// Quản lý URL ảnh tạm để tránh chiếm dụng bộ nhớ
+let currentImageURL = null;
+
+function releaseCurrentImageURL() {
+
+    if (currentImageURL) {
+
+        URL.revokeObjectURL(currentImageURL);
+
+        currentImageURL = null;
+    }
+}
 
 // Các thành phần giao diện
 const camera = document.getElementById("camera");
@@ -64,30 +76,77 @@ async function startCamera() {
         });
 
 
-        camera.srcObject = cameraStream;
+        
+camera.srcObject = cameraStream;
 
-        await camera.play();
+await camera.play();
 
-        camera.classList.remove("hidden");
-        preview.classList.add("hidden");
-        placeholder.classList.add("hidden");
+// Thu hồi URL ảnh đã chọn trước đó
+releaseCurrentImageURL();
 
-        captureBtn.disabled = false;
-        stopCameraBtn.disabled = false;
+// Xóa ảnh cũ
+currentImage = null;
+preview.src = "";
 
-        currentImage = null;
-        predictBtn.disabled = true;
+camera.classList.remove("hidden");
+preview.classList.add("hidden");
+placeholder.classList.add("hidden");
+
+captureBtn.disabled = false;
+stopCameraBtn.disabled = false;
+
+predictBtn.disabled = true;
+
 
         resetResult();
 
+
     } catch (error) {
 
-        alert(
-            "Không thể mở camera: " + error.message
-        );
+        console.error("Lỗi camera:", error);
 
-        console.error(error);
+        let message = "";
+
+        switch (error.name) {
+
+            case "NotAllowedError":
+                message =
+                    "Bạn chưa cấp quyền truy cập camera. " +
+                    "Hãy vào cài đặt trình duyệt và cho phép sử dụng camera.";
+                break;
+
+            case "NotFoundError":
+                message =
+                    "Không tìm thấy camera trên thiết bị.";
+                break;
+
+            case "NotReadableError":
+                message =
+                    "Camera đang được ứng dụng khác sử dụng. " +
+                    "Hãy đóng ứng dụng đó rồi thử lại.";
+                break;
+
+            case "OverconstrainedError":
+                message =
+                    "Camera không đáp ứng được yêu cầu. " +
+                    "Bạn hãy thử chọn camera khác.";
+                break;
+
+            case "SecurityError":
+                message =
+                    "Trình duyệt không cho phép truy cập camera. " +
+                    "Hãy sử dụng HTTPS hoặc localhost.";
+                break;
+
+            default:
+                message =
+                    "Không thể mở camera. " +
+                    "Vui lòng kiểm tra quyền truy cập và thử lại.";
+        }
+
+        alert(message);
     }
+
 }
 
 // Chụp ảnh từ camera
@@ -116,7 +175,9 @@ function captureImage() {
 
     image.onload = () => {
 
-        currentImage = image;
+    releaseCurrentImageURL();
+
+    currentImage = image;
 
         preview.src = image.src;
 
@@ -147,6 +208,7 @@ function stopCamera() {
 }
 
 // Chọn ảnh từ thiết bị
+
 function handleImageUpload(event) {
 
     const file = event.target.files[0];
@@ -169,11 +231,21 @@ function handleImageUpload(event) {
 
     stopCamera();
 
+    // Thu hồi URL ảnh cũ
+    releaseCurrentImageURL();
+
     const imageURL = URL.createObjectURL(file);
+
+    currentImageURL = imageURL;
 
     const image = new Image();
 
     image.onload = () => {
+
+        // Bỏ qua ảnh cũ nếu người dùng đã chọn ảnh mới
+        if (currentImageURL !== imageURL) {
+            return;
+        }
 
         currentImage = image;
 
@@ -191,33 +263,19 @@ function handleImageUpload(event) {
     };
 
     image.onerror = () => {
+
         URL.revokeObjectURL(imageURL);
+
+        if (currentImageURL === imageURL) {
+            currentImageURL = null;
+        }
+
         alert("Không thể đọc hình ảnh.");
     };
 
     image.src = imageURL;
 }
 
-// Làm mới hình ảnh
-function resetCameraView() {
-
-    stopCamera();
-
-    currentImage = null;
-
-    preview.src = "";
-    preview.classList.add("hidden");
-
-    camera.classList.add("hidden");
-
-    placeholder.classList.remove("hidden");
-
-    predictBtn.disabled = true;
-
-    imageInput.value = "";
-
-    resetResult();
-}
 
 // Thay đổi camera trước hoặc camera sau
 if (cameraSelect) {
@@ -233,4 +291,34 @@ if (cameraSelect) {
 
     });
 
+}
+
+
+// Làm mới hình ảnh
+function resetCameraView() {
+
+    // Tắt camera
+    stopCamera();
+
+    // Thu hồi URL ảnh tạm
+    releaseCurrentImageURL();
+
+    // Xóa ảnh hiện tại
+    currentImage = null;
+
+    preview.src = "";
+    preview.classList.add("hidden");
+
+    camera.classList.add("hidden");
+
+    placeholder.classList.remove("hidden");
+
+    // Khóa nút nhận diện
+    predictBtn.disabled = true;
+
+    // Xóa lựa chọn ảnh
+    imageInput.value = "";
+
+    // Xóa kết quả nhận diện cũ
+    resetResult();
 }

@@ -707,3 +707,30 @@ footer {
         min-width: 0;
     }
 }
+
+
+/* Trạng thái tải mô hình AI */
+.model-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.model-status.ready {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.model-status.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
